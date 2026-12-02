@@ -326,6 +326,11 @@
   transition: color 250ms linear, background-color 250ms linear;
 }
 
+a.cta {
+  display: inline-block;
+  text-decoration: none;
+}
+
 .cta:hover {
   color: #1a1a1a;
   background-color: transparent;

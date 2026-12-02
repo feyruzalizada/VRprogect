@@ -128,7 +128,15 @@ export default function Services({
                   {item.note ? <p className={styles.note}>{item.note}</p> : null}
                 </details>
 
-                <ContactChoice label={item.cta} service={item.title} t={contact} />
+                {item.link ? (
+                  <div className={styles.contact}>
+                    <a className={styles.cta} href={item.link} target="_blank" rel="noopener noreferrer">
+                      {item.cta}
+                    </a>
+                  </div>
+                ) : (
+                  <ContactChoice label={item.cta} service={item.title} t={contact} />
+                )}
               </div>
             </article>
           ))}

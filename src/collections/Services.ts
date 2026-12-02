@@ -79,6 +79,18 @@ export const Services: CollectionConfig = {
       label: { az: "Düymənin mətni", ru: "Текст кнопки", en: "Button text" },
     },
     {
+      name: "link",
+      type: "text",
+      label: { az: "Düymənin linki (istəyə görə)", ru: "Ссылка кнопки (необязательно)", en: "Button link (optional)" },
+      admin: {
+        description: {
+          az: "Doldurulsa, düymə əlaqə menyusu əvəzinə bu ünvanı yeni pəncərədə açır.",
+          ru: "Если заполнено, кнопка открывает этот адрес в новой вкладке вместо меню связи.",
+          en: "If set, the button opens this address in a new tab instead of the contact menu.",
+        },
+      },
+    },
+    {
       type: "row",
       fields: [
         {

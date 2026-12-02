@@ -6,6 +6,7 @@ import * as migration_20261108_114209_translation_tabs from './20261108_114209_t
 import * as migration_20261108_120000_translation_copy from './20261108_120000_translation_copy';
 import * as migration_20261108_180000_vr_standards_names from './20261108_180000_vr_standards_names';
 import * as migration_20261111_054912_news_subtitle from './20261111_054912_news_subtitle';
+import * as migration_20261202_090000_service_link from './20261202_090000_service_link';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261111_054912_news_subtitle.up,
     down: migration_20261111_054912_news_subtitle.down,
-    name: '20261111_054912_news_subtitle'
+    name: '20261111_054912_news_subtitle',
+  },
+  {
+    up: migration_20261202_090000_service_link.up,
+    down: migration_20261202_090000_service_link.down,
+    name: '20261202_090000_service_link',
   },
 ];
