@@ -147,6 +147,10 @@ export interface Service {
     | null;
   note?: string | null;
   cta: string;
+  /**
+   * Doldurulsa, düymə əlaqə menyusu əvəzinə bu ünvanı yeni pəncərədə açır.
+   */
+  link?: string | null;
   video?: (number | null) | Media;
   poster?: (number | null) | Media;
   en?: {
@@ -398,6 +402,7 @@ export interface ServicesSelect<T extends boolean = true> {
       };
   note?: T;
   cta?: T;
+  link?: T;
   video?: T;
   poster?: T;
   en?:

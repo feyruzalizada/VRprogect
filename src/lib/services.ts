@@ -13,6 +13,7 @@ export type ServiceCard = {
   points: ServicePoint[];
   note?: string | null;
   cta: string;
+  link?: string;
   video?: string;
   poster?: string;
 };
@@ -90,6 +91,7 @@ export async function getServices(lang: Lang = "az"): Promise<ServicesData> {
         points: points.map(({ label, text }) => ({ label, text: text ?? "" })),
         note: pick(doc.note, tr?.note),
         cta: pick(doc.cta, tr?.cta),
+        link: doc.link?.trim() || undefined,
         video: videoUrl(doc.video),
         poster: fileUrl(doc.poster),
       };
