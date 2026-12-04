@@ -54,10 +54,10 @@ export const calcDemoAz: CalcDemo = {
     byline: "Muxtar Ərturanın VR Adaptiv Erqonomik Ölçü Sistemi",
     proLine:
       "Professional sistem: erqonomika · işıqlandırma · havalandırma · isitmə-soyutma · təhlükəsizlik",
-    accessLabel: "PROFESSIONAL VERSİYAYA GİRİŞ",
+    accessLabel: "",
     access:
-      "Yalnız metodiki təlimi tamamlayan və xüsusi sertifikat alan tələbələr üçün.",
-    accessMore: "Təqdimat şərtinə baxın",
+      "PROFESSİONAL TƏLİMLƏRƏ VƏ PRAKTİKAYA QOŞULMAQ ÜÇÜN QEYDİYYATDAN KEÇİN",
+    accessMore: "",
     asideAria: "Nümayişin əhatəsi",
     scopeTitle: "VR MINI DEMO",
     scopeSub: "WEB / R3",

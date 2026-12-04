@@ -160,12 +160,16 @@ export default function AdaptiveCalc({
             <p className={s.heroCopy}>{d.hero.copy}</p>
             <p className={s.byline}>{d.hero.byline}</p>
             <p className={s.proLine}>{d.hero.proLine}</p>
-            <a className={s.access} href="#kalk-sertifikat">
-              <span className={s.accessLabel}>{d.hero.accessLabel}</span>
+            <a className={s.access} href="https://vracademy.pro/">
+              {d.hero.accessLabel && (
+                <span className={s.accessLabel}>{d.hero.accessLabel}</span>
+              )}
               <strong>{d.hero.access}</strong>
-              <span className={s.accessMore}>
-                {d.hero.accessMore} <span aria-hidden="true">↗</span>
-              </span>
+              {d.hero.accessMore && (
+                <span className={s.accessMore}>
+                  {d.hero.accessMore} <span aria-hidden="true">↗</span>
+                </span>
+              )}
             </a>
           </div>
           <aside className={s.heroAside} aria-label={d.hero.asideAria}>
