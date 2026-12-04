@@ -406,8 +406,8 @@ export default function AdaptiveCalc({
               >
                 <a
                   className={`${s.button} ${s.gold}`}
-                  href={whatsapp(r.topic)}
-                  aria-label={r.whatsappAria}
+                  href={r.button ? academyUrl : whatsapp(r.topic)}
+                  aria-label={r.button ? undefined : r.whatsappAria}
                   {...ext}
                 >
                   {r.button ?? d.actions.whatsappShort} <Arrow />
