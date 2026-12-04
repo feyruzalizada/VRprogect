@@ -99,6 +99,7 @@ export type CalcDemo = {
       channelAria: string;
       whatsappAria: string;
       emailAria: string;
+      button?: string;
     }[];
     access: string;
   };

@@ -60,6 +60,7 @@ export default function AdaptiveCalc({
     aria: { group: string; whatsapp: string; email: string },
     buttonClass: string,
     dark = false,
+    options: { whatsappLabel?: string; showEmail?: boolean } = {},
   ) => (
     <div
       className={`${s.choice} ${dark ? s.choiceDark : ""}`}
@@ -72,11 +73,13 @@ export default function AdaptiveCalc({
         aria-label={aria.whatsapp}
         {...ext}
       >
-        {d.actions.whatsapp} <Arrow />
+        {options.whatsappLabel ?? d.actions.whatsapp} <Arrow />
       </a>
-      <a className={s.email} href={email(topic)} aria-label={aria.email}>
-        {d.actions.email} <Arrow />
-      </a>
+      {options.showEmail === false ? null : (
+        <a className={s.email} href={email(topic)} aria-label={aria.email}>
+          {d.actions.email} <Arrow />
+        </a>
+      )}
     </div>
   );
 
@@ -282,6 +285,9 @@ export default function AdaptiveCalc({
               },
               `${s.button} ${s.gold}`,
               true,
+              lang === "az"
+                ? { whatsappLabel: "VR Akademiyasına qəbul", showEmail: false }
+                : undefined,
             )}
           </div>
         </div>
@@ -320,6 +326,8 @@ export default function AdaptiveCalc({
                   email: p.emailAria,
                 },
                 `${s.button} ${s.pathwayAction}`,
+                false,
+                p.button ? { whatsappLabel: p.button, showEmail: false } : {},
               )}
             </article>
           ))}

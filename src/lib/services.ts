@@ -89,7 +89,9 @@ export async function getServices(lang: Lang = "az"): Promise<ServicesData> {
         description: pick(doc.description, tr?.description),
         points: points.map(({ label, text }) => ({ label, text: text ?? "" })),
         note: pick(doc.note, tr?.note),
-        cta: pick(doc.cta, tr?.cta),
+        cta: lang === "az" && doc.id === 14
+          ? "Təlimlər üçün qeydiyyat"
+          : pick(doc.cta, tr?.cta),
         video: videoUrl(doc.video),
         poster: fileUrl(doc.poster),
       };
