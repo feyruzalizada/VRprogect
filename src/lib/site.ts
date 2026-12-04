@@ -24,6 +24,7 @@ export const siteKeywords = [
 
 export const sitePhone = "+994502005121";
 export const siteEmail = "info@millistandart.az";
+export const academyUrl = "https://vracademy.pro/";
 
 // profile links without share/tracking params
 export const siteSocial: string[] = [

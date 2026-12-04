@@ -4,7 +4,7 @@ import type { CalcDemo, Rich, Topic } from "@/content/calcDemo/types";
 import type { CalcUi } from "@/content/i18n/types";
 import { type Lang, langHome } from "@/i18n/config";
 import { fmt } from "@/i18n/fmt";
-import { siteEmail, sitePhone } from "@/lib/site";
+import { academyUrl, siteEmail, sitePhone } from "@/lib/site";
 import { vrValue } from "@/lib/vrCalc";
 
 import calc from "./AdaptiveCalc.module.css";
@@ -60,7 +60,7 @@ export default function AdaptiveCalc({
     aria: { group: string; whatsapp: string; email: string },
     buttonClass: string,
     dark = false,
-    options: { whatsappLabel?: string; showEmail?: boolean } = {},
+    options: { whatsappLabel?: string; showEmail?: boolean; href?: string } = {},
   ) => (
     <div
       className={`${s.choice} ${dark ? s.choiceDark : ""}`}
@@ -69,8 +69,8 @@ export default function AdaptiveCalc({
     >
       <a
         className={buttonClass}
-        href={whatsapp(topic)}
-        aria-label={aria.whatsapp}
+        href={options.href ?? whatsapp(topic)}
+        aria-label={options.href ? undefined : aria.whatsapp}
         {...ext}
       >
         {options.whatsappLabel ?? d.actions.whatsapp} <Arrow />
@@ -286,7 +286,7 @@ export default function AdaptiveCalc({
               `${s.button} ${s.gold}`,
               true,
               lang === "az"
-                ? { whatsappLabel: "VR Akademiyasına qəbul", showEmail: false }
+                ? { whatsappLabel: "VR Akademiyasına qəbul", showEmail: false, href: academyUrl }
                 : undefined,
             )}
           </div>
@@ -327,7 +327,7 @@ export default function AdaptiveCalc({
                 },
                 `${s.button} ${s.pathwayAction}`,
                 false,
-                p.button ? { whatsappLabel: p.button, showEmail: false } : {},
+                p.button ? { whatsappLabel: p.button, showEmail: false, href: academyUrl } : {},
               )}
             </article>
           ))}
