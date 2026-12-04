@@ -135,6 +135,7 @@ export type CalcDemo = {
       topic: Topic;
       whatsappAria: string;
       emailAria: string;
+      button?: string;
     }[];
     channelAriaSuffix: string;
     generalWhatsappAria: string;

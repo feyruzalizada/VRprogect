@@ -265,6 +265,7 @@ export const calcDemoRu: CalcDemo = {
       {
         title: "Зарегистрироваться на обучение",
         topic: "training",
+        button: "Запись на обучение",
         whatsappAria: "Регистрация на обучение — WhatsApp",
         emailAria: "Регистрация на обучение — e-mail",
       },

@@ -263,6 +263,7 @@ export const calcDemoAz: CalcDemo = {
       {
         title: "Təlimlərə qeydiyyatdan keç",
         topic: "training",
+        button: "Tədrisə qeydiyyat",
         whatsappAria: "Təlimlərə qeydiyyat — WhatsApp",
         emailAria: "Təlimlərə qeydiyyat — e-poçt",
       },

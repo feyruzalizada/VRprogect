@@ -410,7 +410,7 @@ export default function AdaptiveCalc({
                   aria-label={r.whatsappAria}
                   {...ext}
                 >
-                  {d.actions.whatsappShort} <Arrow />
+                  {r.button ?? d.actions.whatsappShort} <Arrow />
                 </a>
                 <a
                   className={`${s.button} ${s.outlined}`}
