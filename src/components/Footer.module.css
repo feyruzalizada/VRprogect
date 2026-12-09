@@ -173,6 +173,11 @@ a.contactValue:hover {
 }
 
 .bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 30px;
   padding: 26px 0 30px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -183,6 +188,19 @@ a.contactValue:hover {
   font-size: 14px;
   line-height: 24px;
   color: #8a8a8a;
+}
+
+.legal {
+  font-family: var(--font-raleway), sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  color: #8a8a8a;
+  text-decoration: none;
+  transition: color 250ms linear;
+}
+
+.legal:hover {
+  color: #fff;
 }
 
 @media (max-width: 1024px) {

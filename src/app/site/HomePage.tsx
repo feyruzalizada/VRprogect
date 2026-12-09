@@ -41,7 +41,7 @@ export default async function HomePage({ lang }: { lang: Lang }) {
         <PercentBand heading={c.countersHeading} counters={c.counters} />
         <News items={news} lang={lang} t={c.news} />
       </main>
-      <Footer t={c.footer} />
+      <Footer t={c.footer} lang={lang} />
       <JsonLd services={services.items} lang={lang} description={c.meta.description} catalog={c.ui.servicesCatalog} />
     </>
   );
