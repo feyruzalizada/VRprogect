@@ -1,7 +1,11 @@
+import Link from "next/link";
+
 import styles from "./Footer.module.css";
 import { footer as azFooter, type FooterContent } from "@/content/footer";
 import SmoothLink from "./SmoothLink";
 import { heroSocial } from "@/content/hero";
+import { privacy, privacyPath } from "@/content/privacy";
+import { langHome, type Lang } from "@/i18n/config";
 
 function SocialGlyph({ id }: { id: string }) {
   const common = { viewBox: "0 0 24 24", className: styles.socialIcon, "aria-hidden": true };
@@ -45,8 +49,19 @@ function SocialGlyph({ id }: { id: string }) {
   );
 }
 
-export default function Footer({ t: footer = azFooter }: { t?: FooterContent }) {
+export default function Footer({
+  t: footer = azFooter,
+  lang = "az",
+  onHome = true,
+}: {
+  t?: FooterContent;
+  lang?: Lang;
+  onHome?: boolean;
+}) {
   const year = new Date().getFullYear();
+  // away from the home page the section anchors have to lead back to it
+  const home = langHome[lang];
+  const navHref = (href: string) => (onHome || !href.startsWith("#") ? href : `${home}${href}`);
 
   return (
     <footer id="kontaktlar" className={styles.footer}>
@@ -89,7 +104,7 @@ export default function Footer({ t: footer = azFooter }: { t?: FooterContent }) 
             <ul className={styles.list}>
               {footer.nav.map((item) => (
                 <li key={item.label}>
-                  <SmoothLink href={item.href} className={styles.link}>
+                  <SmoothLink href={navHref(item.href)} className={styles.link}>
                     {item.label}
                   </SmoothLink>
                 </li>
@@ -120,6 +135,9 @@ export default function Footer({ t: footer = azFooter }: { t?: FooterContent }) 
           <p className={styles.copyright}>
             © {year} {footer.copyright}
           </p>
+          <Link href={privacyPath[lang]} className={styles.legal}>
+            {privacy[lang].title}
+          </Link>
         </div>
       </div>
     </footer>
